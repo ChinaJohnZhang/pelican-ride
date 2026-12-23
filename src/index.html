@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=auto">
+  <meta name="theme-color" content="#38bbf7">
+  <title>鹈鹕飞车</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <style>
+    #loading{display:none}
+    .busy #safe{visibility:hidden}
+    .busy #loading{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;overflow:hidden;z-index:9;background:linear-gradient(170deg,#39aceb,#83e3fa 58%,#ffefc2);color:#153656;font:900 18px/1 system-ui,sans-serif}
+    #tide{position:relative;width:9em;height:9em;border-radius:50%;background:linear-gradient(#fff4b7,#ffc052 71.5%,#fffedd 71.5% 74%,#24c8dc 74%,#0c8cbd);box-shadow:0 0 0 .36em #fffdf5,0 .59em 0 .32em #298bbb42,0 0 64px #fff5b65c;margin-bottom:1.52em;font-size:clamp(14px,4.6vmin,21px)}
+    #tide::after,#tide::before,#tide i{content:"";position:absolute;left:-.07em;bottom:23%;width:9.14em;height:.43em;border-radius:1em;background:#ffc76b;box-shadow:0 .21em #914835,0 .35em #16a4c7}
+    #tide::before{left:1.27em;bottom:17%;background:#ffffff75;box-shadow:3.5em .56em #e1fcff80,2.1em .98em #35e9fa;height:.126em;width:2.47em}
+    #tide i{left:5.8em;bottom:61%;width:2.06em;height:.19em;background:#fff;box-shadow:1.75em -.39em 0 .018em #ffffffe0,-6.79em -1.7em 0 .05em #fff,-5.36em -2.1em 0 .041em #fffc}
+    #tide b{position:absolute;bottom:22%;left:.45em;display:block;width:8.1em;height:7.2em;z-index:1}
+    #issue{font:700 16px/1.5 system-ui,sans-serif;max-width:min(86vw,20em);text-align:center;margin:0 0 1em}
+    #retry{font:inherit;color:#93402a;background:#fff9eb;border:0;border-radius:30px;padding:14px 21px;box-shadow:0 4px #e89f4e;cursor:pointer}
+    #retry[hidden],#issue[hidden],#retry:not([hidden])+.wake{display:none}
+    #play.recovering #safe{pointer-events:none}
+    #play.recovering #safe button{pointer-events:none}
+    @media(max-height:340px){#play.busy #tide{font-size:10px;margin-bottom:1.15em}#issue{font-size:14px}#retry{font-size:16px}}
+    .wake{height:8px;display:flex;gap:9px}
+    .wake i{width:8px;border-radius:50%;background:#fff;box-shadow:0 2px #33a1ba61;animation:sea-hop .76s ease-in-out infinite}
+    .wake i+i{animation-delay:.11s}.wake i+i+i{animation-delay:.22s}
+    @keyframes sea-hop{0%,55%,100%{transform:translateY(0)}28%{transform:translateY(-6px)}}
+    @media(prefers-reduced-motion:reduce){#tide b,.wake i{animation:none!important}}
+  </style>
+  <script>
+    function rideRetry(message,reason) {
+      var screen = document.getElementById('play')
+      var note = document.getElementById('issue')
+      var b = document.getElementById('retry')
+      screen.classList.add('busy')
+      note.hidden = !reason
+      note.textContent = reason || ''
+      delete b.dataset.slow
+      b.textContent = message || '加载失败，点此重试'
+      b.hidden = false
+      b.onclick = function(){ location.reload() }
+    }
+  </script>
+</head>
+<body>
+  <main id="play" class="busy">
+    <div id="loading" role="status" aria-label="鹈鹕飞车加载中">
+      <div id="tide" aria-hidden="true"><i></i><b></b></div>
+      <p id="issue" hidden></p>
+      <button id="retry" type="button" hidden></button>
+      <div class="wake" aria-hidden="true"><i></i><i></i><i></i></div>
+    </div>
+    <canvas id="sea" aria-label="骑自行车的鹈鹕"></canvas>
+  </main>
+  <script>
+    // Keep the loading scene alive while the renderer starts.
+    window.rideTimer = setTimeout(function(){
+      if (!document.documentElement.dataset.ready && document.getElementById('retry').hidden) {
+        window.rideRetry('重新加载','加载有点慢，可以再等一会儿')
+        document.getElementById('retry').dataset.slow = '1'
+      }
+    }, 13000)
+  </script>
+  <style>/* GAME_STYLE */</style>
+  <!-- LICENSES -->
+  <script>/* GAME_SCRIPT */</script>
+</body>
+</html>

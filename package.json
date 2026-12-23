@@ -1,0 +1,25 @@
+{
+  "name": "pelican-ride",
+  "version": "1.0.0",
+  "description": "鹈鹕飞车 · 可离线游玩的单指 3D 骑行游戏",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "test:browser": "npm run build && node scripts/check-browser.mjs"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@fontsource/baloo-2": "5.3.1",
+    "@fontsource/noto-sans-sc": "5.3.2",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.56.1"
+  }
+}

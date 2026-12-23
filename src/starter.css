@@ -1,0 +1,2 @@
+#tide b{background:url(../assets/pedal.webp) no-repeat 0 0/1200% auto;animation:pedal .86s steps(12) infinite}
+@keyframes pedal{to{background-position-x:109.090909%}}
